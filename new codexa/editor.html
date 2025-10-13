@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codexa Editor</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+</head>
+<body>
+
+<div class="card">
+  <h1>Codexa Editor</h1>
+  <div class="room-actions">
+    <button id="newSessionBtn">Start New Room</button>
+    <button id="copyRoomId">Copy Room Link</button>
+    <button id="logoutBtn">Logout</button>
+    <input type="text" id="fileName" placeholder="Filename (example.html)">
+  </div>
+  <div id="roomId"></div>
+  <div id="participantsList"></div>
+</div>
+
+<div class="card" style="display:flex; gap:10px; flex-wrap:wrap;">
+  <div id="editor" style="flex:1; min-width:300px; height:70vh;"></div>
+  <iframe id="livePreview" style="flex:1; min-width:300px;"></iframe>
+</div>
+
+<button class="theme-toggle">Toggle Theme</button>
+<div id="toast-container"></div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

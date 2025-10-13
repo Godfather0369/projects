@@ -1,0 +1,215 @@
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(-45deg, #ff7eb3, #ff758c, #ff9a9e, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  transition: background 0.5s ease;
+  overflow-x: hidden;
+}
+
+body.dark {
+  background: linear-gradient(-45deg, #1e1e2f, #2c2c44, #3a3a5a, #1e1e2f);
+  color: #fff;
+}
+
+/* ===== BACKGROUND ANIMATION ===== */
+@keyframes gradientBG {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+/* ===== CARD ===== */
+.card {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px 25px;
+  max-width: 95%;
+  width: 1200px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  margin: 20px 0;
+  animation: slideDown 0.6s ease forwards;
+}
+
+body.dark .card {
+  background: rgba(40,40,60,0.85);
+}
+
+@keyframes slideDown {
+  to { transform: translateY(0); }
+}
+
+.card h1 {
+  margin: 0 0 10px 0;
+  font-size: 32px;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+body.dark .card h1 {
+  color: #f0f0f0;
+}
+
+.card p {
+  color: #f0f0f0;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* ===== INPUTS ===== */
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.5);
+  outline: none;
+  font-size: 14px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  transition: border 0.3s ease;
+}
+
+body.dark input, body.dark select, body.dark textarea {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(255,255,255,0.8);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #ff758c;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  padding: 12px 18px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 0.3s ease, background 0.3s ease;
+  color: white;
+}
+
+#signupBtn { background: #ff758c; }
+#signupBtn:hover { background: #ff4c70; }
+
+#loginBtn { background: #ff7eb3; }
+#loginBtn:hover { background: #ff4ca1; }
+
+#startBtn, #newSessionBtn { background: #ff758c; }
+#startBtn:hover, #newSessionBtn:hover { background: #ff4c70; transform: scale(1.05); }
+
+#logoutBtn { background: #ff9a9e; }
+#logoutBtn:hover { background: #ff6b7c; transform: scale(1.03); }
+
+#saveBtn, #deleteBtn, #copyRoomId {
+  background: #ff7eb3;
+  margin-top: 5px;
+}
+#saveBtn:hover, #deleteBtn:hover, #copyRoomId:hover {
+  background: #ff4ca1;
+  transform: scale(1.03);
+}
+
+/* ===== EDITOR & LIVE PREVIEW ===== */
+#editor {
+  width: 100%;
+  height: 70vh;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+#livePreview {
+  width: 100%;
+  height: 70vh;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+/* ===== PARTICIPANTS ===== */
+#participantsList {
+  margin: 10px auto;
+  font-size: 14px;
+  color: #fff;
+  text-align: center;
+}
+
+/* ===== ROOM ACTIONS ===== */
+.room-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* ===== TOAST ===== */
+#toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+
+.toast {
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: white;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.5s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ===== THEME TOGGLE BUTTON ===== */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #ff758c;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.1);
+  background: #ff4c70;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px){
+  .card { width: 95%; padding: 20px; }
+  #editor, #livePreview { height: 50vh; }
+  .room-actions { flex-direction: column; }
+}

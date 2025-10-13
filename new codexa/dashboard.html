@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Codexa Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="logoutBtn">Logout</button>
+  <button id="newSessionBtn">Start New Room</button>
+  <div id="toast-container"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getDatabase, push, ref } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-database.js";
+
+    // Firebase config (replace with your own)
+    const firebaseConfig = {
+      apiKey: "AIzaSyA5cYuBf_JywTV8iS1-8aLFqFlY4z8oZVs",
+      authDomain: "codexa-41d13.firebaseapp.com",
+      databaseURL: "https://codexa-41d13-default-rtdb.asia-southeast1.firebasedatabase.app/",
+      projectId: "codexa-41d13",
+      storageBucket: "codexa-41d13.appspot.com",
+      messagingSenderId: "839943853537",
+      appId: "1:839943853537:web:e351988842255c38416ea0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const newSessionBtn = document.getElementById("newSessionBtn");
+
+    function showToast(msg){
+      const toast = document.createElement("div");
+      toast.className="toast";
+      toast.innerText = msg;
+      document.getElementById("toast-container").appendChild(toast);
+      setTimeout(()=>toast.classList.add("show"),100);
+      setTimeout(()=>{toast.classList.remove("show"); setTimeout(()=>toast.remove(),500)},3000);
+    }
+
+    newSessionBtn.addEventListener("click", async ()=>{
+      try{
+        const newRoomRef = push(ref(db,"rooms"));
+        const roomId = newRoomRef.key;
+        showToast("Room created! Redirecting...");
+        // Small delay to show toast
+        setTimeout(()=>window.location.href=`editor.html?room=${roomId}`, 500);
+      } catch(err){
+        showToast("Error creating room: "+err.message);
+      }
+    });
+  </script>
+</body>
+</html>

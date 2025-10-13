@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Codexa - Login</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="login-script.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle">🌞 Light / 🌙 Dark</button>
+
+  <div class="login-container card">
+    <h1>CODEXA</h1>
+
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Password" />
+
+    <div class="remember-show-container">
+      <label><input type="checkbox" id="rememberMe" /> Remember Me</label>
+      <label><input type="checkbox" id="showPassword" /> Show Password</label>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button id="loginBtn">Login</button>
+      <button id="signupBtn">Signup</button>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script>
+    const showPassword = document.getElementById('showPassword');
+    const passwordInput = document.getElementById('password');
+    showPassword?.addEventListener('change', () => {
+      if (passwordInput) passwordInput.type = showPassword.checked ? 'text' : 'password';
+    });
+  </script>
+</body>
+</html>
